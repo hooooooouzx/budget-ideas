@@ -63,8 +63,12 @@ export default function AdminPage() {
         country_code: value as string,
         currency_code: country?.currencyCode || '',
       };
-    } else {
-      (updated[index] as Record<string, string | number>)[field] = value;
+    } else if (field === 'currency_code') {
+      updated[index] = { ...updated[index], currency_code: value as string };
+    } else if (field === 'budget_min') {
+      updated[index] = { ...updated[index], budget_min: value as number };
+    } else if (field === 'budget_max') {
+      updated[index] = { ...updated[index], budget_max: value as number };
     }
     setCountryBudgets(updated);
   };
